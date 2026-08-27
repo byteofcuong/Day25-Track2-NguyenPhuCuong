@@ -4,6 +4,15 @@ import csv
 import os
 import sys
 
+# The report carries Vietnamese analysis, and a default Windows console is cp1252.
+# Ask stdout/stderr for UTF-8 and fall back to replacement characters rather than
+# letting a print() crash a mission run.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError, OSError):
+        pass
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "data")

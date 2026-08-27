@@ -5,3 +5,7 @@ __pycache__/
 venv/
 outputs/*
 !outputs/.gitkeep
+# graded deliverables must ship with the submission
+!outputs/report.md
+!outputs/savings.png
+!outputs/focus_export.csv
